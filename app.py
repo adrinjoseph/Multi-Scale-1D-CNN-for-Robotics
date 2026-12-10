@@ -226,10 +226,10 @@ def clear_log():
 theme = gr.themes.Base(
     primary_hue=gr.themes.colors.slate,
     neutral_hue=gr.themes.colors.slate,
-    font=("Inter", "ui-sans-serif", "sans-serif"),
+    font=(gr.themes.GoogleFont("Inter"), gr.themes.Font("ui-sans-serif"), gr.themes.Font("sans-serif")),
 )  # UNVERIFIED: theme/css placement across gradio majors | check: python -c "import gradio; print(gradio.__version__)"
 
-with gr.Blocks(theme=theme, css=CSS, title="Robotics Predictive Maintenance") as demo:
+with gr.Blocks(title="Robotics Predictive Maintenance") as demo:
     log = gr.State([])
     gr.HTML(
         "<div id='hdr'><h1>AUTONOMOUS ROBOTICS | PREDICTIVE MAINTENANCE CONSOLE</h1>"
@@ -276,4 +276,4 @@ with gr.Blocks(theme=theme, css=CSS, title="Robotics Predictive Maintenance") as
     demo.load(load_metrics, None, [m_head, m_f1, m_cm])
 
 if __name__ == "__main__":
-    demo.launch(share=True)
+    demo.launch(share=True, theme=theme, css=CSS)
