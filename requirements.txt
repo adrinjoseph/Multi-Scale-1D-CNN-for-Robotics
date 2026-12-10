@@ -1,0 +1,9 @@
+torch
+numpy
+pandas
+scikit-learn
+matplotlib
+gradio
+boto3
+sagemaker>=3
+# UNVERIFIED: sagemaker>=3 pin | check: pip index versions sagemaker
